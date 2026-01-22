@@ -12,9 +12,10 @@ app = FastAPI(title="Todo API with FastAPI & SQLite")
 def create_todo(todo: schemas.TodoCreate, db: Session = Depends(get_db)):
     return crud.create_todo(db, todo)
 
-@app.get("/todos/", response_model=list[schemas.TodoResponse])
+@app.get("/todos/", response_model=schemas.TodoListResponse)
 def read_todos(db: Session = Depends(get_db)):
-    return crud.get_todos(db)
+    todos = crud.get_todos(db)
+    return {"items": todos}
 
 @app.get("/todos/{todo_id}", response_model=schemas.TodoResponse)
 def read_todo(todo_id: int, db: Session = Depends(get_db)):

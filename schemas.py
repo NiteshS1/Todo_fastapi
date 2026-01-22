@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from typing import Optional
+from typing import Optional, List
 
 class TodoBase(BaseModel):
     title: str
@@ -17,3 +17,6 @@ class TodoResponse(TodoBase):
 
     class Config:
         orm_mode = True
+
+class TodoListResponse(BaseModel):
+    items: List[TodoResponse]
